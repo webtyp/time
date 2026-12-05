@@ -118,14 +118,14 @@ func zoneOffsetSec(utcSec int64, tz string) (offset int64, ok bool) {
 	return int64(wallMs/1000) - utcSec, true
 }
 
-type WasmTimer struct {
+type wasmTimer struct {
 	id     js.Value
 	active bool
 	jsFunc js.Func
 	f      func()
 }
 
-func (wt *WasmTimer) Stop() bool {
+func (wt *wasmTimer) Stop() bool {
 	if !wt.active {
 		return false
 	}
@@ -135,7 +135,7 @@ func (wt *WasmTimer) Stop() bool {
 	return true
 }
 
-func (wt *WasmTimer) Fire() {
+func (wt *wasmTimer) Fire() {
 	if !wt.active {
 		return
 	}
@@ -147,7 +147,7 @@ func (wt *WasmTimer) Fire() {
 }
 
 func (tc *timeClient) AfterFunc(milliseconds int, f func()) Timer {
-	wt := &WasmTimer{
+	wt := &wasmTimer{
 		active: true,
 		f:      f,
 	}

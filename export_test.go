@@ -1,15 +1,11 @@
 //go:build wasm
 
-package time_test
+package time
 
-import (
-	"webtyp.com/time"
-)
-
-// FireTimer triggers the timer callback manually for testing purposes.
-// This allows verifying the callback logic without waiting for the browser event loop.
-func FireTimer(t time.Timer) {
-	if wt, ok := t.(*time.WasmTimer); ok {
+// FireTimer triggers the timer callback manually for testing purposes: the browser tests verify the callback logic
+// without waiting for the event loop. It exists only in the test build.
+func FireTimer(t Timer) {
+	if wt, ok := t.(*wasmTimer); ok {
 		wt.Fire()
 	}
 }
