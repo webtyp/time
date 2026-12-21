@@ -3,7 +3,7 @@
 package time
 
 import (
-	"syscall/js"
+	"webtyp.com/js"
 
 	. "webtyp.com/fmt"
 )

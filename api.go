@@ -1,6 +1,9 @@
 package time
 
-import "webtyp.com/calendar"
+import (
+	"webtyp.com/calendar"
+	"webtyp.com/fmt"
+)
 
 // Unix is an instant in whole seconds since 1970-01-01 UTC: the unit of dates and deadlines (an expiry, the day of a
 // booking, the end of a session, the exp of a JWT). Every calendar function and every formatter takes a Unix.
@@ -129,6 +132,27 @@ func CivilUTC(u Unix) (year, month, day, hour, min, sec int) {
 
 // AfterFunc waits for the specified milliseconds then calls f.
 func AfterFunc(milliseconds int, f func()) Timer { return provider.AfterFunc(milliseconds, f) }
+
+// AgeYears returns completed years on today for someone born on birth (both "YYYY-MM-DD");
+// returns 0 when either date is missing, invalid, or birth is after today.
+func AgeYears(birth, today string) int64 {
+	if len(birth) < 10 || len(today) < 10 {
+		return 0
+	}
+	by, err1 := fmt.Convert(birth[0:4]).Int64()
+	ty, err2 := fmt.Convert(today[0:4]).Int64()
+	if err1 != nil || err2 != nil || ty < by {
+		return 0
+	}
+	age := ty - by
+	if today[5:10] < birth[5:10] {
+		age--
+	}
+	if age < 0 {
+		return 0
+	}
+	return age
+}
 
 func twoDigits(n int) string {
 	if n < 10 {
